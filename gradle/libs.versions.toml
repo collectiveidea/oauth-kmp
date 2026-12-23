@@ -1,17 +1,18 @@
 [versions]
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 
 # Shared
+bignum = "0.3.10" # krypt asks for 0.3.3, whose iOS klibs are too old for Kotlin 2.5 to read
 kotlinx-coroutines = "1.11.0"
 kotlinx-serialization = "1.13.0"
 krypt = "0.3.1" # For SecureRandom - https://github.com/chRyNaN/krypt
-ktor = "3.6.1"
-okio = "3.18.2" # For SHA-256 and Base64
+ktor = "3.6.3"
+okio = "3.19.0" # For SHA-256 and Base64
 turbine = "1.2.1"
 
 # Android
-agp = "9.5.2"
-androidx-activity = "1.13.0" # For the Auth Tab ActivityResult launcher
+agp = "9.5.3"
+androidx-activity = "1.13.1" # For the Auth Tab ActivityResult launcher
 androidx-browser = "1.10.0" # For Auth Tab (androidx.browser.auth)
 
 # Android instrumentation tests
@@ -24,6 +25,7 @@ junit = "4.13.2"
 
 [libraries]
 # Shared
+bignum = { module = "com.ionspin.kotlin:bignum", version.ref = "bignum" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
 kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinx-serialization" }

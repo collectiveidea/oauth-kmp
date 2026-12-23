@@ -50,8 +50,7 @@ class CurrentActivityWebAuthSessionTest {
 
     @Test
     fun startSignInWithoutABoundActivityFails() {
-        val session = CurrentActivityWebAuthSession()
-        session.factory.create { _, _ -> } // capture the handler, as PKCEFlow would
+        val session = createSessionWithHandler()
 
         assertThrows(IllegalArgumentException::class.java) {
             session.startSignIn(signInUrl, redirectUrl)
@@ -63,7 +62,7 @@ class CurrentActivityWebAuthSessionTest {
         intending(not(isInternal())).respondWith(
             ActivityResult(AuthTabIntent.RESULT_CANCELED, null),
         )
-        HolderTestActivity.holder = CurrentActivityWebAuthSession().also { it.factory.create { _, _ -> } }
+        HolderTestActivity.holder = createSessionWithHandler()
 
         ActivityScenario.launch(HolderTestActivity::class.java).use { scenario ->
             scenario.onActivity { HolderTestActivity.holder.startSignIn(signInUrl, redirectUrl) }
@@ -79,7 +78,7 @@ class CurrentActivityWebAuthSessionTest {
             ActivityResult(AuthTabIntent.RESULT_CANCELED, null),
         )
         HolderTestActivity.onCreateCount = 0
-        HolderTestActivity.holder = CurrentActivityWebAuthSession().also { it.factory.create { _, _ -> } }
+        HolderTestActivity.holder = createSessionWithHandler()
 
         ActivityScenario.launch(HolderTestActivity::class.java).use { scenario ->
             scenario.recreate()
@@ -100,7 +99,7 @@ class CurrentActivityWebAuthSessionTest {
         intending(not(isInternal())).respondWith(
             ActivityResult(AuthTabIntent.RESULT_CANCELED, null),
         )
-        HolderTestActivity.holder = CurrentActivityWebAuthSession().also { it.factory.create { _, _ -> } }
+        HolderTestActivity.holder = createSessionWithHandler()
         SecondHolderTestActivity.resumedLatch = CountDownLatch(1)
         SecondHolderTestActivity.destroyedLatch = CountDownLatch(1)
 
@@ -130,7 +129,7 @@ class CurrentActivityWebAuthSessionTest {
 
     @Test
     fun theSessionIsReleasedWhenItsActivityIsFinished() {
-        HolderTestActivity.holder = CurrentActivityWebAuthSession().also { it.factory.create { _, _ -> } }
+        HolderTestActivity.holder = createSessionWithHandler()
 
         // Truly finishing the Activity (not a recreation) must release the bound session — the case
         // the guard has to tell apart from a recreation, where the session survives.
@@ -145,5 +144,10 @@ class CurrentActivityWebAuthSessionTest {
             }.exceptionOrNull() is IllegalArgumentException
         }
         assertTrue("session should be released after its Activity is finished", released)
+    }
+
+    /** Builds a session that has captured a completion handler, as it would once [PKCEFlow] is constructed. */
+    private fun createSessionWithHandler() = CurrentActivityWebAuthSession().also {
+        val _ = it.factory.create { _, _ -> }
     }
 }

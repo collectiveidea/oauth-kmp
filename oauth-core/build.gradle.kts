@@ -1,4 +1,6 @@
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.ReturnValueCheckerMode
 import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 
 plugins {
@@ -12,6 +14,9 @@ plugins {
 kotlin {
     explicitApi()
     jvmToolchain(24)
+
+    @OptIn(ExperimentalKotlinGradlePluginApi::class)
+    returnValueCheckerMode = ReturnValueCheckerMode.Full
 
     // The Android target is configured through the Android-KMP library plugin's nested
     // `android {}` block instead of the deprecated com.android.library plugin + a top-level
@@ -70,6 +75,9 @@ kotlin {
         androidMain.dependencies {
             implementation(libs.androidx.activity)
             implementation(libs.androidx.browser)
+        }
+        iosMain {
+            project.dependencies.constraints.add(implementationConfigurationName, libs.bignum)
         }
         getByName("androidDeviceTest").dependencies {
             implementation(libs.androidx.activity)

@@ -64,7 +64,7 @@ class AndroidWebAuthSessionTest {
             ActivityResult(AuthTabIntent.RESULT_OK, Intent().apply { data = Uri.parse(callbackUrl) }),
         )
 
-        val (url, error) = runAuthTabSignIn {
+        val [url, error] = runAuthTabSignIn {
             // We launched an Auth Tab for the sign-in URL, watching for the redirect scheme.
             intended(
                 allOf(
@@ -85,7 +85,7 @@ class AndroidWebAuthSessionTest {
             ActivityResult(AuthTabIntent.RESULT_CANCELED, null),
         )
 
-        val (url, error) = runAuthTabSignIn()
+        val [url, error] = runAuthTabSignIn()
 
         assertNull(url)
         assertEquals("Sign in was canceled.", error)
@@ -98,7 +98,7 @@ class AndroidWebAuthSessionTest {
             ActivityResult(AuthTabIntent.RESULT_VERIFICATION_FAILED, null),
         )
 
-        val (url, error) = runAuthTabSignIn()
+        val [url, error] = runAuthTabSignIn()
 
         assertNull(url)
         assertEquals("Sign in failed (result code ${AuthTabIntent.RESULT_VERIFICATION_FAILED}).", error)
