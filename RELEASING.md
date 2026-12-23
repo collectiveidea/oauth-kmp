@@ -11,28 +11,49 @@
    $ git tag -am "Version X.Y.Z" X.Y.Z
    ```
 
-3. Push tags:
+3. Push the tag:
 
    ```
-   $ git push --tags
+   $ git push origin X.Y.Z
    ```
 
-4. Create GitHub Release
-    1. Visit the [New Releases](https://github.com/collectiveidea/oauth-kmp/releases/new) page.
-    2. Supply release version and changelog link
+   The [Release workflow](.github/workflows/release.yml) tests the tagged commit, signs the artifacts, and uploads them to the Central Portal. Then it creates the GitHub release.
 
-5. Publish
+4. When the workflow finishes, visit https://central.sonatype.com/publishing/deployments and press Publish. A published version can't be changed or removed.
+
+If the workflow fails, fix the cause and re-run it. Drop any deployment that a failed run left in the Central Portal.
+
+## Secrets
+
+The workflow reads these secrets from the `maven-central` GitHub environment, which only release tags can use:
+
+| Secret | Value |
+|---|---|
+| `SIGNING_KEY` | The ASCII-armored PGP private key. Its public key must be on a [keyserver that Sonatype supports](https://central.sonatype.org/publish/requirements/gpg/#distributing-your-public-key). |
+| `SIGNING_PASSWORD` | The passphrase of that key |
+| `SONATYPE_USERNAME` | The username of a [Central Portal user token](https://central.sonatype.org/publish/generate-portal-token/) |
+| `SONATYPE_PASSWORD` | The password of that token |
+
+## Publishing by hand
+
+Use this only when the workflow can't run. It needs a Mac, because only macOS can build the iOS variants.
+
+1. Check out the release tag.
+
+2. Set the four secrets above as environment variables.
+
+3. Upload to staging:
 
    ```
    $ ./gradlew publish
    ```
 
-6. Promote from Staging
+4. Move the upload to the Central Portal, from the same IP address:
 
    ```
-   source ~/.gradle/gradle.properties
-   repository_key=$(curl -u $SONATYPE_USERNAME:$SONATYPE_PASSWORD -X GET "https://ossrh-staging-api.central.sonatype.com/manual/search/repositories?ip=any&profile_id=com.collectiveidea" | jq --raw-output ".repositories[0].key")
-   curl -u $SONATYPE_USERNAME:$SONATYPE_PASSWORD -X POST "https://ossrh-staging-api.central.sonatype.com/manual/upload/repository/$repository_key"
+   $ curl --fail-with-body -X POST -u "$SONATYPE_USERNAME:$SONATYPE_PASSWORD" "https://ossrh-staging-api.central.sonatype.com/manual/upload/defaultRepository/com.collectiveidea?publishing_type=user_managed"
    ```
 
-7. Visit https://central.sonatype.com/publishing/deployments and press Publish
+5. Create a [GitHub release](https://github.com/collectiveidea/oauth-kmp/releases/new) for the tag.
+
+6. Visit https://central.sonatype.com/publishing/deployments and press Publish.
