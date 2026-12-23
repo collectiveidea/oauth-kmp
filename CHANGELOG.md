@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+* Update dependencies. See [#23](https://github.com/collectiveidea/oauth-kmp/pull/23).
+  * Kotlin to [2.5.0](https://kotlinlang.org/docs/whatsnew25.html)
+  * Ktor to [3.6.3](https://github.com/ktorio/ktor/releases/tag/3.6.3)
+  * Okio to [3.19.0](https://github.com/square/okio/blob/master/CHANGELOG.md#version-3190)
+  * androidx-activity to [1.13.1](https://developer.android.com/jetpack/androidx/releases/activity#1.13.1)
+  * AGP to [9.5.3](https://developer.android.com/build/releases/agp-9-5-0-release-notes) / Gradle to [9.9.4](https://docs.gradle.org/9.9.4/release-notes.html)
+  * kotlinx-coroutines (1.11.0), kotlinx-serialization (1.13.0), androidx-browser (1.10.0), and krypt (0.3.1) were already on their latest releases.
+* The iOS artifacts constrain krypt's transitive bignum dependency to 0.3.10. Kotlin 2.5 can't read the iOS klibs of the 0.3.3 release that krypt asks for, and warned about them in every iOS compilation. See [#23](https://github.com/collectiveidea/oauth-kmp/pull/23).
+* Mark the library's functions for Kotlin's [unused return value checker](https://kotlinlang.org/docs/unused-return-value-checker.html). A Kotlin caller that ignores a result, such as the `TokenResponse` from `refreshTokens`, now gets a compiler warning. See [#23](https://github.com/collectiveidea/oauth-kmp/pull/23).
+
 ## [0.4.0] - 2026-11-20
 
 * Update dependencies. See [#18](https://github.com/collectiveidea/oauth-kmp/pull/18).
