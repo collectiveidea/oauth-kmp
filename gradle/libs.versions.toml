@@ -2,6 +2,7 @@
 kotlin = "2.5.0"
 
 # Shared
+bignum = "0.3.10" # krypt asks for 0.3.3, whose iOS klibs are too old for Kotlin 2.5 to read
 kotlinx-coroutines = "1.11.0"
 kotlinx-serialization = "1.13.0"
 krypt = "0.3.1" # For SecureRandom - https://github.com/chRyNaN/krypt
@@ -24,6 +25,7 @@ junit = "4.13.2"
 
 [libraries]
 # Shared
+bignum = { module = "com.ionspin.kotlin:bignum", version.ref = "bignum" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
 kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinx-serialization" }

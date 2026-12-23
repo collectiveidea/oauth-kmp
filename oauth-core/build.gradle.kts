@@ -71,6 +71,9 @@ kotlin {
             implementation(libs.androidx.activity)
             implementation(libs.androidx.browser)
         }
+        iosMain {
+            project.dependencies.constraints.add(implementationConfigurationName, libs.bignum)
+        }
         getByName("androidDeviceTest").dependencies {
             implementation(libs.androidx.activity)
             implementation(libs.androidx.browser)
