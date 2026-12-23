@@ -2,10 +2,9 @@
 kotlin = "2.5.0"
 
 # Shared
-bignum = "0.3.10" # krypt asks for 0.3.3, whose iOS klibs are too old for Kotlin 2.5 to read
+cryptography = "0.6.0" # For CryptographyRandom - https://github.com/whyoleg/cryptography-kotlin
 kotlinx-coroutines = "1.11.0"
 kotlinx-serialization = "1.13.0"
-krypt = "0.3.1" # For SecureRandom - https://github.com/chRyNaN/krypt
 ktor = "3.6.3"
 okio = "3.19.0" # For SHA-256 and Base64
 turbine = "1.2.1"
@@ -25,13 +24,12 @@ junit = "4.13.2"
 
 [libraries]
 # Shared
-bignum = { module = "com.ionspin.kotlin:bignum", version.ref = "bignum" }
+cryptography-random = { module = "dev.whyoleg.cryptography:cryptography-random", version.ref = "cryptography" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
 kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinx-serialization" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
-krypt-csprng = { module = "com.chrynan.krypt:krypt-csprng", version.ref = "krypt" }
 ktor-client-content-negotiation = { module = "io.ktor:ktor-client-content-negotiation", version.ref = "ktor" }
 ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
 ktor-client-mock = { module = "io.ktor:ktor-client-mock", version.ref = "ktor" }

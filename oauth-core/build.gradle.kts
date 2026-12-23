@@ -56,7 +56,7 @@ kotlin {
             implementation(libs.kotlinx.serialization.core)
             implementation(libs.kotlinx.serialization.json)
 
-            implementation(libs.krypt.csprng)
+            implementation(libs.cryptography.random)
 
             implementation(libs.ktor.client.core)
             implementation(libs.ktor.client.content.negotiation)
@@ -75,9 +75,6 @@ kotlin {
         androidMain.dependencies {
             implementation(libs.androidx.activity)
             implementation(libs.androidx.browser)
-        }
-        iosMain {
-            project.dependencies.constraints.add(implementationConfigurationName, libs.bignum)
         }
         getByName("androidDeviceTest").dependencies {
             implementation(libs.androidx.activity)

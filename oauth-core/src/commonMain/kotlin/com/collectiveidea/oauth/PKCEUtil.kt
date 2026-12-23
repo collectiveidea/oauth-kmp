@@ -1,6 +1,6 @@
 package com.collectiveidea.oauth
 
-import com.chrynan.krypt.csprng.SecureRandom
+import dev.whyoleg.cryptography.random.CryptographyRandom
 import okio.ByteString.Companion.encodeUtf8
 import okio.ByteString.Companion.toByteString
 import kotlin.random.Random
@@ -15,7 +15,7 @@ import kotlin.random.Random
  * @see [RFC-7636](https://datatracker.ietf.org/doc/html/rfc7636)
  */
 internal class PKCEUtil(
-    private val random: Random = SecureRandom(),
+    private val random: Random = CryptographyRandom,
 ) {
     /**
      * Generates a "code_verifier" specified in the PKCE protocol. This value is considered a secure key.

@@ -1,6 +1,6 @@
 package com.collectiveidea.oauth
 
-import com.chrynan.krypt.csprng.SecureRandom
+import dev.whyoleg.cryptography.random.CryptographyRandom
 import io.ktor.http.URLBuilder
 import io.ktor.http.URLParserException
 import io.ktor.http.Url
@@ -36,7 +36,7 @@ import kotlin.random.Random
  * @param scopes The scopes to request, sent space-separated as the authorization request's `scope`. When empty (the
  *  default), the request carries no `scope` and the server applies its default scopes, per
  *  [RFC 6749 §3.3](https://datatracker.ietf.org/doc/html/rfc6749#section-3.3).
- * @param random This should _always_ be `SecureRandom()`, but we allow constructor injection here in order
+ * @param random This should _always_ be [CryptographyRandom], but we allow constructor injection here in order
  *  to control the randomization values generated under test.
  */
 public class PKCEFlow(
@@ -47,7 +47,7 @@ public class PKCEFlow(
     private val applicationScope: CoroutineScope,
     private val ioDispatcher: CoroutineDispatcher,
     private val scopes: List<String> = emptyList(),
-    private val random: Random = SecureRandom(),
+    private val random: Random = CryptographyRandom,
 ) {
     private val pkce by lazy { PKCEUtil(random) }
 

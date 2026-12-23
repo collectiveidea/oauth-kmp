@@ -27,17 +27,8 @@ the redirect back (with sequence diagrams) — see [ARCHITECTURE.md](ARCHITECTUR
    an **OAuth client that supports PKCE** on your server (we use
    [Doorkeeper](https://github.com/doorkeeper-gem/doorkeeper)). You'll need its client id and a
    redirect URI that uses your scheme, e.g. `exampleapp://oauth`.
-2. Add the dependency, plus the repository for its `krypt-csprng` transitive dependency:
+2. Add the dependency:
 
-   ```kotlin
-   // settings.gradle.kts
-   dependencyResolutionManagement {
-       repositories {
-           mavenCentral()
-           maven("https://repo.repsy.io/mvn/chrynan/public") // krypt-csprng (transitive dependency)
-       }
-   }
-   ```
    ```toml
    # gradle/libs.versions.toml
    [libraries]
