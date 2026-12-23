@@ -11,7 +11,7 @@ turbine = "1.2.1"
 
 # Android
 agp = "9.5.2"
-androidx-activity = "1.13.0" # For the Auth Tab ActivityResult launcher
+androidx-activity = "1.13.1" # For the Auth Tab ActivityResult launcher
 androidx-browser = "1.10.0" # For Auth Tab (androidx.browser.auth)
 
 # Android instrumentation tests
