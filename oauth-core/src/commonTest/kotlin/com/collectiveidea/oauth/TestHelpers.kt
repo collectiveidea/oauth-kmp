@@ -1,6 +1,6 @@
 package com.collectiveidea.oauth
 
-import com.chrynan.krypt.csprng.SecureRandom
+import dev.whyoleg.cryptography.random.CryptographyRandom
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.engine.mock.MockEngine
@@ -60,7 +60,7 @@ fun createPKCEFlow(
     authorizationEndpoint: String = "https://www.example.com/path/oauth/authorize",
     redirectUrl: String = "exampleapp://oauth",
     scopes: List<String> = emptyList(),
-    random: Random = SecureRandom(),
+    random: Random = CryptographyRandom,
 ): PKCEFlow = PKCEFlow(
     webAuthSessionFactory,
     createOAuthService(engine),
