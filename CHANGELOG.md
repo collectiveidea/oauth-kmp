@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-24
+
 * Update dependencies. See [#23](https://github.com/collectiveidea/oauth-kmp/pull/23).
   * Kotlin to [2.5.0](https://kotlinlang.org/docs/whatsnew25.html)
   * Ktor to [3.6.3](https://github.com/ktorio/ktor/releases/tag/3.6.3)
